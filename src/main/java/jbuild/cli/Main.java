@@ -56,12 +56,12 @@ import static jbuild.util.TextUtils.durationText;
 public final class Main {
 
     static final String JBUILD_HEADER =
-            "------ JBuild Basic CLI ------" + LINE_END +
+            "------ JBuild CLI ------" + LINE_END +
                     "       Version: " + Version.VALUE + LINE_END +
                     "==============================" + LINE_END;
 
     static final String USAGE =
-            "Utility to build Java (JVM) applications." + LINE_END +
+            "Utility to manage Java (JVM) environments and applications." + LINE_END +
                     LINE_END +
                     "Usage:" + LINE_END +
                     "    jbuild <root-options...> <cmd> <cmd-args...> " + LINE_END +
