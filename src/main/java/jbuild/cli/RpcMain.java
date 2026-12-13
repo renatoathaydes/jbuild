@@ -24,6 +24,13 @@ import static jbuild.util.TextUtils.isEither;
 
 public final class RpcMain {
 
+    /**
+     * Printed to stdout, prefixed by the request's Track-Id, once every line the request logged has been
+     * written. The HTTP response and stdout are read through different channels by the caller, so the caller
+     * waits for this marker before it considers the request's output complete.
+     */
+    public static final String REQUEST_END_MARKER = "JBUILD_RPC_REQUEST_END";
+
     private final JBuildLog log;
     private final JavaRunner javaRunner;
 
@@ -192,7 +199,14 @@ public final class RpcMain {
                 code = 405;
                 out.write("<?xml version=\"1.0\"?><error>Method not allowed</error>".getBytes(UTF_8));
             }
+            markRequestEnd(trackId);
             send(exchange, code, out);
+        }
+
+        private void markRequestEnd(String trackId) {
+            if (trackId != null && !trackId.isBlank()) {
+                System.out.println(trackId + ' ' + REQUEST_END_MARKER);
+            }
         }
 
         private boolean isGoodToken(String authorizationHeader) {
