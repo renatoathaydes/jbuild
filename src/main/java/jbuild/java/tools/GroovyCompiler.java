@@ -110,7 +110,7 @@ public final class GroovyCompiler implements JbuildCompiler {
             }
 
             try {
-                method.invoke(null, (Object) args, /* lookupUnnamedFiles = */ false);
+                method.invoke(null, (Object) args, /* lookupUnnamedFiles */ false);
             } catch (InvocationTargetException e) {
                 return new MemoryToolRunResult(1, args, "", e.getCause().toString());
             } catch (Exception e) {
