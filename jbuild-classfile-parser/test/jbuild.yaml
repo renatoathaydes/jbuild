@@ -1,5 +1,6 @@
 imports:
   - "../../build_properties.yaml"
+  - "../../javac-jvm-args.yaml"
 
 name: jbuild-classfile-parser-tests
 version: 0.0.0

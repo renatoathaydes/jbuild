@@ -1,5 +1,6 @@
 imports:
     - "../../build_properties.yaml"
+    - "../../javac-jvm-args.yaml"
 
 properties:
   CLASSES_DIR: build/classes

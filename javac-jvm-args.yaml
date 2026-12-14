@@ -1,0 +1,17 @@
+# JVM options required by javac plugins (e.g. Error Prone) that access javac internals.
+#
+# jb runs javac in-process, inside the JBuild JVM, and only forwards `javac-args`
+# entries starting with `-J-` to the JVM it starts. The options are read from the
+# top-level project's config (the project jb is run on), so every project that
+# imports errorprone.yaml must also import this file.
+javac-args:
+    - -J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED
+    - -J--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED
+    - -J--add-exports=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED
+    - -J--add-exports=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED
+    - -J--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED
+    - -J--add-exports=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED
+    - -J--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED
+    - -J--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED
+    - -J--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED
+    - -J--add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED

@@ -1,5 +1,6 @@
 imports:
     - errorprone.yaml
+    - javac-jvm-args.yaml
     - build_properties.yaml
 
 group: com.athaydes.jbuild
