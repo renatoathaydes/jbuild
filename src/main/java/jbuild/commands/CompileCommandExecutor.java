@@ -396,6 +396,7 @@ public final class CompileCommandExecutor {
     }
 
     private CompletionStage<ToolRunResult> sourcesJar(Set<String> inputDirs, String sourcesJar) {
+        ensureParentDirectoryExists(sourcesJar);
         log.verbosePrintln(() -> "Creating sources jar file at " + sourcesJar);
         return runAsyncTiming(() -> Tools.Jar.create().createJar(sourcesJar, inputDirs),
                 createLogTimer("Created sources jar"));
@@ -403,10 +404,23 @@ public final class CompileCommandExecutor {
 
     private CompletionStage<ToolRunResult> javadocJar(Either<ToolRunResult, String> javadocResult, String javadocJar) {
         return javadocResult.map(CompletableFuture::completedFuture, inputDir -> {
+            ensureParentDirectoryExists(javadocJar);
             log.verbosePrintln(() -> "Creating javadoc jar file at " + javadocJar);
             return runAsyncTiming(() -> Tools.Jar.create().createJar(javadocJar, Set.of(inputDir)),
                     createLogTimer("Created javadoc jar"));
         });
+    }
+
+    /**
+     * The jar tool moves the jar into place when it is done, so its directory must exist beforehand.
+     * The main jar creates that directory, but it runs concurrently with the sources and javadoc jars,
+     * so each of those must ensure it exists itself.
+     */
+    private static void ensureParentDirectoryExists(String jarFile) {
+        var parent = new File(jarFile).getAbsoluteFile().getParentFile();
+        if (parent != null) {
+            ensureDirectoryExists(parent);
+        }
     }
 
     private BiConsumer<Duration, ToolRunResult> createLogTimer(String messagePrefix) {
