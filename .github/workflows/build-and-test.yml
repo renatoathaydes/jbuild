@@ -8,7 +8,7 @@ jobs:
         java: [ 11, 17, 21 ]
         include:
             - os: ubuntu-latest
-              oskind: linux
+              oskind: linux-x86
             - os: macos-latest
               oskind: macos-arm64
             - os: windows-latest
